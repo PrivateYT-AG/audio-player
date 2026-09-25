@@ -81,7 +81,7 @@ dropZone.addEventListener('click', () => {
 });
 
 dropZone.addEventListener('keydown', (e) => {
-  if (e.code === 'Enter') {
+  if (e.key === 'Enter') {
     e.preventDefault();
     e.target.click();
   }
@@ -188,21 +188,21 @@ progressBar.addEventListener('input', () => {
 });
 
 progressBar.addEventListener('keydown', (e) => {
-  if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     e.preventDefault();
   }
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space') {
+  if (e.key === ' ') {
     const isKeyboardClickable = e.target.matches('input[type=checkbox], button');
     if (!isKeyboardClickable) {
       e.preventDefault();
       togglePlay();
     }
-  } else if (e.code === 'ArrowLeft') {
+  } else if (e.key === 'ArrowLeft') {
     audio.currentTime = Math.max((audio.currentTime - 5 * audio.playbackRate), 0);
-  } else if (e.code === 'ArrowRight') {
+  } else if (e.key === 'ArrowRight') {
     audio.currentTime = Math.min((audio.currentTime + 5 * audio.playbackRate), audio.duration);
   }
 });
