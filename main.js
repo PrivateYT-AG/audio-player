@@ -20,9 +20,7 @@ const SPEED_VOLUME_CHANGE_PRECISE = '0.01';
 let includeSpeed = false;
 
 changeSpeed.addEventListener('input', () => {
-  const value = parseFloat(changeSpeed.value);
-  audio.playbackRate = value;
-  diSpeed.textContent = `${value.toFixed(2)}x`;
+  updateSpeed();
 });
 
 changeSpeed.addEventListener('keydown', (e) => {
@@ -38,9 +36,7 @@ changeSpeed.addEventListener('keyup', (e) => {
 });
 
 changeVolume.addEventListener('input', () => {
-  const value = parseFloat(changeVolume.value);
-  audio.volume = value;
-  diVol.textContent = `${Math.round(value * 100)}%`;
+  updateVolume();
 });
 
 changeVolume.addEventListener('keydown', (e) => {
@@ -168,6 +164,18 @@ function updateTime() {
   durationSpan.textContent = `${current} / ${total}`;
 }
 
+function updateSpeed() {
+  const value = parseFloat(changeSpeed.value) || 1;
+  audio.playbackRate = value;
+  diSpeed.textContent = `${value.toFixed(2)}x`;
+}
+
+function updateVolume() {
+  const value = parseFloat(changeVolume.value) || 0;
+  audio.volume = value;
+  diVol.textContent = `${Math.round(value * 100)}%`;
+}
+
 audio.addEventListener('loadedmetadata', updateTime);
 
 audio.addEventListener('timeupdate', updateTime);
@@ -194,6 +202,7 @@ progressBar.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  let currentVolume = parseFloat(changeVolume.value) || 0;
   if (e.key === ' ') {
     const isKeyboardClickable = e.target.matches('input[type=checkbox], button');
     if (!isKeyboardClickable) {
@@ -204,5 +213,11 @@ document.addEventListener('keydown', (e) => {
     audio.currentTime = Math.max((audio.currentTime - 5 * audio.playbackRate), 0);
   } else if (e.key === 'ArrowRight') {
     audio.currentTime = Math.min((audio.currentTime + 5 * audio.playbackRate), audio.duration);
+  } else if (e.key === 'ArrowDown') {
+    changeVolume.value = Math.max(0, currentVolume - parseFloat(SPEED_VOLUME_CHANGE));
+    updateVolume();
+  } else if (e.key === 'ArrowUp') {
+    changeVolume.value = Math.min(1, currentVolume + parseFloat(SPEED_VOLUME_CHANGE));
+    updateVolume();
   }
 });
