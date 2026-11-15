@@ -18,6 +18,13 @@ input[type=file] {
   display: block;
   width: 100%;
   text-align: center;
+  transition: background-color 0.2s ease-out;
+}
+.drop-zone:hover {
+  background-color: var(--bg-color-secondary);
+}
+.drop-zone:active {
+  background-color: var(--bg-color-primary);
 }
 .audio-player {
   max-width: 36rem;
