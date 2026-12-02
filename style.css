@@ -1,7 +1,7 @@
 @import url("https://privateyt-ag.github.io/privateyt-ui/style.css");
 
 main {
-  padding: 2rem 0;
+  padding: 32px 0;
   position: relative;
 }
 input[type=file] {
@@ -12,12 +12,13 @@ input[type=file] {
   cursor: pointer;
   border: var(--borders);
   background-color: var(--bg-color-primary);
-  border-radius: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0.5rem;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 8px;
   display: block;
   width: 100%;
   text-align: center;
+  user-select: none;
   transition: background-color 0.2s ease-out;
 }
 .drop-zone:hover {
@@ -25,29 +26,30 @@ input[type=file] {
 }
 .drop-zone:active {
   background-color: var(--bg-color-primary);
+  transition: none;
 }
 .audio-player {
-  max-width: 36rem;
+  max-width: 600px;
   margin: 1rem auto;
   z-index: 5;
   position: inherit;
-  box-shadow: 0 4px 8px #0000001a;
+  box-shadow: 4px 4px 8px #0000001a;
   display: flex;
   flex-direction: column;
 }
 .settings {
-  max-width: 36rem;
+  max-width: 600px;
   margin: 1rem auto;
   z-index: 1;
   transform: translateY(-128px);
-  transition: transform 0.3s ease, visibility 0s linear 0.3s, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, visibility 0s ease 0.3s, box-shadow 0.3s ease;
   box-shadow: none;
   visibility: hidden;
 }
 .settings.show {
   transform: translateY(0);
   visibility: visible;
-  box-shadow: 0 4px 8px #0000001a;
+  box-shadow: 4px 4px 8px #0000001a;
   transition: transform 0.3s ease, visibility 0s linear 0s, box-shadow 0.3s ease;
 }
 .label-container {
@@ -57,7 +59,7 @@ input[type=file] {
   position: relative;
 }
 .audio-ctrls {
-  margin-top: 0.5rem;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -65,11 +67,15 @@ input[type=file] {
 .error-container {
   background-color: #ff808080;
   border: 2px solid #ff8080;
-  max-width: 28rem;
-  margin: 1rem auto;
-  padding: 0.5rem 1rem !important;
-  border-radius: 1.5rem;
+  margin: auto;
+  padding: 8px 12px !important;
+  border-radius: 12px;
   display: none;
+  position: absolute;
+  inset: 0;
+  bottom: 64px;
+  width: fit-content;
+  height: fit-content;
 }
 .dark-mode .error-container, .oled-dark .error-container {
   background-color: #ff000040;
