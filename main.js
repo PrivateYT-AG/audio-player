@@ -105,6 +105,7 @@ function dropHandler(e) {
 }
 
 function handleAudio(file) {
+  errorContainer.classList.remove('show');
   if (file && file.type.startsWith('audio/')) {
     const fileURL = URL.createObjectURL(file);
     audio.src = fileURL;
@@ -113,7 +114,6 @@ function handleAudio(file) {
       document.title = `${file.name} - Audio Player`;
     }
   } else {
-    errorContainer.classList.remove('show');
     void errorContainer.offsetWidth;
     errorContainer.classList.add('show');
     errorContainer.textContent = 'Please select a valid audio file like .mp3, .wav, or .ogg';
@@ -121,8 +121,8 @@ function handleAudio(file) {
 }
 
 function togglePlay() {
+  errorContainer.classList.remove('show');
   if (!audio.src || audio.src === window.location.href) {
-    errorContainer.classList.remove('show');
     void errorContainer.offsetWidth;
     errorContainer.classList.add('show');
     errorContainer.textContent = 'Please select an audio file.';
@@ -144,7 +144,6 @@ function togglePlay() {
   } else {
     audio.pause();
   }
-  errorContainer.classList.remove('show');
   errorContainer.textContent = '';
 }
 
