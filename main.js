@@ -113,6 +113,8 @@ function handleAudio(file) {
       document.title = `${file.name} - Audio Player`;
     }
   } else {
+    errorContainer.classList.remove('show');
+    void errorContainer.offsetWidth;
     errorContainer.classList.add('show');
     errorContainer.textContent = 'Please select a valid audio file like .mp3, .wav, or .ogg';
   }
@@ -120,6 +122,7 @@ function handleAudio(file) {
 
 function togglePlay() {
   if (!audio.src || audio.src === window.location.href) {
+    errorContainer.classList.remove('show');
     void errorContainer.offsetWidth;
     errorContainer.classList.add('show');
     errorContainer.textContent = 'Please select an audio file.';
