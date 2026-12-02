@@ -41,16 +41,18 @@ input[type=file] {
   max-width: 600px;
   margin: 1rem auto;
   z-index: 1;
-  transform: translateY(-128px);
-  transition: transform 0.3s ease, visibility 0s ease 0.3s, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: transform 0.15s ease-in, visibility 0s ease-in 0.15s, box-shadow 0.15s ease-in, opacity 0.15s ease-in;
   box-shadow: none;
   visibility: hidden;
 }
 .settings.show {
+  opacity: 1;
   transform: translateY(0);
   visibility: visible;
   box-shadow: 4px 4px 8px #0000001a;
-  transition: transform 0.3s ease, visibility 0s linear 0s, box-shadow 0.3s ease;
+  transition: transform 0.15s ease-out, visibility 0s linear 0s, box-shadow 0.15s ease-out, opacity 0.15s ease-out;
 }
 .label-container {
   display: flex;
